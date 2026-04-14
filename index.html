@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astro Vistorias — Vistoria Veicular com Laudo Certificado em SP</title>
+  <meta name="description" content="Agende sua vistoria veicular com laudo certificado. 17 anos de experiência, 8 unidades em São Paulo. Vistoria de transferência, cautelar e pré-compra. Atendimento rápido pelo WhatsApp." />
+  <meta property="og:title" content="Astro Vistorias — Vistoria Veicular em São Paulo" />
+  <meta property="og:description" content="17 anos protegendo quem compra e vende carros. 8 unidades em SP. Agende agora." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://astrovistorias.com.br/" />
+  <link rel="canonical" href="https://astrovistorias.com.br/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* ── NAV & FOOTER LOGO IMAGE ── */
+    .nav-logo-img {
+      display: block;
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      /* fundo branco do JPG -> inverte para o tema escuro da nav */
+      filter: brightness(0) invert(1);
+      transition: opacity var(--transition-fast);
+    }
+    .nav-logo:hover .nav-logo-img { opacity: 0.85; }
+
+    .footer-logo-img {
+      display: block;
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+      margin-bottom: var(--space-3);
+    }
+
+    /* ── Home-specific styles ── */
+
+    /* Hero */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      background: rgba(244,124,31,0.15);
+      border: 1px solid rgba(244,124,31,0.25);
+      color: var(--orange-400);
+      padding: var(--space-1) var(--space-3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+      font-weight: var(--weight-black);
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-title .highlight {
+      color: var(--orange-400);
+      position: relative;
+    }
+
+    .hero-description {
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      color: rgba(255,255,255,0.7);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-8);
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-10);
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .hero-trust-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      color: rgba(255,255,255,0.6);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+    }
+
+    .hero-trust-item svg {
+      color: var(--green-500);
+      flex-shrink: 0;
+    }
+
+    /* Hero card visual */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .hero-card-main {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: var(--radius-2xl);
+      padding: var(--space-6);
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-5);
+    }
+
+    .hero-card-title {
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--white);
+    }
+
+    .hero-card-badge {
+      background: var(--color-accent);
+      color: var(--white);
+      border-radius: var(--radius-full);
+      padding: var(--space-1) var(--space-3);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+    }
+
+    .hero-unit-list { display: flex; flex-direction: column; gap: var(--space-2); }
+
+    .hero-unit-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-3) var(--space-4);
+      background: rgba(255,255,255,0.05);
+      border-radius: var(--radius-md);
+      transition: background var(--transition-fast);
+    }
+
+    .hero-unit-item:hover { background: rgba(255,255,255,0.09); }
+
+    .hero-unit-name {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: var(--white);
+    }
+
+    .hero-unit-dot {
+      width: 8px; height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--green-500);
+      flex-shrink: 0;
+    }
+
+    .hero-unit-link {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      color: var(--orange-400);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color var(--transition-fast);
+    }
+    .hero-unit-link:hover { color: var(--orange-400); opacity: 0.8; }
+
+    .hero-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+    }
+
+    .hero-stat-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-stat-value {
+      font-family: var(--font-heading);
+      font-size: var(--text-2xl);
+      font-weight: var(--weight-black);
+      color: var(--orange-400);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.55);
+      margin-top: var(--space-1);
+      line-height: 1.3;
+    }
+
+    /* Stats bar */
+    .stats-bar {
+      background: var(--navy-800);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding-block: var(--space-5);
+    }
+
+    .stats-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-12);
+      flex-wrap: wrap;
+    }
+
+    .stats-bar-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      text-align: left;
+    }
+
+    .stats-bar-item-num {
+      font-family: var(--font-heading);
+      font-size: var(--text-3xl);
+      font-weight: var(--weight-black);
+      color: var(--orange-400);
+      line-height: 1;
+    }
+
+    .stats-bar-item-label {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.6);
+      max-width: 90px;
+    }
+
+    .stats-bar-divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* How it works */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+      position: relative;
+    }
+
+    .steps-grid::before {
+      content: '';
+      position: absolute;
+      top: 24px;
+      left: calc(16.666% + var(--space-8));
+      right: calc(16.666% + var(--space-8));
+      height: 2px;
+      background: linear-gradient(90deg, var(--color-accent), rgba(244,124,31,0.3));
+      z-index: 0;
+    }
+
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--color-border);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      transition: all var(--transition-base);
+    }
+
+    .step-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-number-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+    }
+
+    .step-card h3 {
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--gray-900);
+      margin-bottom: var(--space-2);
+    }
+
+    .step-card p { font-size: var(--text-sm); color: var(--gray-500); line-height: var(--leading-relaxed); }
+
+    /* Units section */
+    .units-section { background: var(--gray-50); }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .unit-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--color-border);
+      overflow: hidden;
+      transition: all var(--transition-base);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .unit-card-header {
+      background: var(--navy-900);
+      padding: var(--space-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .unit-name {
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--white);
+    }
+
+    .unit-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      color: var(--green-500);
+    }
+
+    .unit-status-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green-500);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .unit-card-body { padding: var(--space-5); }
+
+    .unit-info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+
+    .unit-info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+    }
+
+    .unit-info-row svg {
+      color: var(--color-accent);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .unit-actions {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .unit-btn-whatsapp {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      background: #25D366;
+      color: var(--white);
+      padding: var(--space-3);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      transition: all var(--transition-base);
+      text-align: center;
+    }
+    .unit-btn-whatsapp:hover { background: #20BA5A; transform: translateY(-1px); }
+
+    .unit-btn-map {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      border: 1.5px solid var(--color-border);
+      color: var(--gray-600);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      transition: all var(--transition-fast);
+    }
+    .unit-btn-map:hover { border-color: var(--navy-700); color: var(--navy-700); background: var(--gray-50); }
+
+    /* Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--space-5);
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--color-border);
+      transition: all var(--transition-base);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-accent);
+    }
+
+    .service-icon {
+      width: 56px; height: 56px;
+      background: var(--orange-100);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-4);
+      color: var(--orange-600);
+    }
+
+    .service-card h3 {
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--gray-900);
+      margin-bottom: var(--space-2);
+    }
+
+    .service-card p {
+      font-size: var(--text-sm);
+      color: var(--gray-500);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-5);
+      flex: 1;
+    }
+
+    .service-card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--color-accent);
+      transition: gap var(--transition-fast);
+    }
+    .service-card:hover .service-card-link { gap: var(--space-2); }
+
+    /* Diferenciais */
+    .diferencias-section { background: var(--navy-900); }
+
+    .diferencias-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+
+    .diferencial-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-4);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      transition: all var(--transition-base);
+    }
+
+    .diferencial-card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(244,124,31,0.3);
+    }
+
+    .diferencial-icon {
+      width: 52px; height: 52px;
+      border-radius: var(--radius-lg);
+      background: rgba(244,124,31,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange-400);
+      flex-shrink: 0;
+    }
+
+    .diferencial-title {
+      font-family: var(--font-heading);
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
+      color: var(--white);
+      margin-bottom: var(--space-2);
+    }
+
+    .diferencial-desc {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.6);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* Depoimentos */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--color-border);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 2px;
+      margin-bottom: var(--space-4);
+    }
+
+    .testimonial-stars svg { color: #F59E0B; }
+
+    .testimonial-text {
+      font-size: var(--text-sm);
+      color: var(--gray-600);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-5);
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-full);
+      background: var(--navy-700);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-size: var(--text-base);
+      font-weight: var(--weight-bold);
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .testimonial-name { font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--gray-900); }
+    .testimonial-source { font-size: var(--text-xs); color: var(--gray-400); }
+
+    /* CTA final */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 30% 50%, rgba(244,124,31,0.15) 0%, transparent 60%);
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 700px;
+      margin-inline: auto;
+    }
+
+    .cta-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: var(--weight-black);
+      color: var(--white);
+      margin-bottom: var(--space-4);
+    }
+
+    .cta-desc {
+      font-size: var(--text-lg);
+      color: rgba(255,255,255,0.7);
+      margin-bottom: var(--space-8);
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      margin-bottom: var(--space-6);
+    }
+
+    .cta-note {
+      font-size: var(--text-sm);
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Responsive fixes for hero */
+    @media (max-width: 968px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+      }
+      .hero-visual { order: -1; }
+      .hero-stats-row { grid-template-columns: repeat(3, 1fr); }
+      .diferencias-grid { grid-template-columns: 1fr; }
+      .steps-grid::before { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .steps-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .diferencias-grid { grid-template-columns: 1fr; }
+      .stats-bar-inner { gap: var(--space-6); }
+      .stats-bar-divider { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══════════════════════════════════════════════ -->
+  <nav class="nav nav-transparent" id="main-nav" role="navigation" aria-label="Menu principal">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo" aria-label="Astro Vistorias — página inicial">
+          <img
+            src="ASTRO_Logo_Full_Color.jpg"
+            alt="Astro Vistorias Automotivas"
+            class="nav-logo-img"
+            width="140"
+            height="44"
+          />
+        </a>
+
+        <div class="nav-links" role="list">
+          <div class="nav-dropdown" role="listitem">
+            <a href="unidades.html" class="nav-link" id="nav-unidades">
+              Unidades
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="#" class="nav-dropdown-item">Unidade Moema</a>
+              <a href="#" class="nav-dropdown-item">Unidade São Miguel</a>
+              <a href="#" class="nav-dropdown-item">Unidade Mooca</a>
+              <a href="#" class="nav-dropdown-item">Unidade Indianópolis</a>
+              <a href="#" class="nav-dropdown-item">Unidade Barueri</a>
+              <a href="#" class="nav-dropdown-item">Unidade Itu</a>
+              <a href="#" class="nav-dropdown-item">Ver todas as unidades →</a>
+            </div>
+          </div>
+
+          <div class="nav-dropdown" role="listitem">
+            <a href="#servicos" class="nav-link" id="nav-servicos">
+              Serviços
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              <a href="vistoria-transferencia.html" class="nav-dropdown-item">Vistoria de Transferência – ECV</a>
+              <a href="#" class="nav-dropdown-item">Vistoria Cautelar</a>
+              <a href="#" class="nav-dropdown-item">Vistoria Cautelar com Análise de Pintura</a>
+              <a href="#" class="nav-dropdown-item">Vistoria Pré-Compra</a>
+              <a href="#" class="nav-dropdown-item">Pesquisa de Leilão e Sinistro</a>
+            </div>
+          </div>
+
+          <a href="#" class="nav-link" id="nav-sobre">Sobre nós</a>
+          <a href="#contato" class="nav-link" id="nav-contato">Contato</a>
+        </div>
+
+        <div class="nav-cta">
+          <a href="https://wa.me/5511972731366?text=Olá!%20Quero%20agendar%20uma%20vistoria." class="btn btn-whatsapp" id="nav-cta-whatsapp" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Agendar agora
+          </a>
+          <button class="nav-mobile-toggle" id="mobile-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ══════════════════════════════════════════════ -->
+  <section class="hero" id="home" aria-label="Seção principal">
+    <div class="hero-bg">
+      <div class="hero-bg-gradient"></div>
+      <div class="hero-bg-pattern"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-layout">
+
+          <!-- Left: Copy -->
+          <div>
+            <div class="hero-eyebrow animate-fade-up">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Referência em vistorias veiculares desde 2007
+            </div>
+
+            <h1 class="hero-title animate-fade-up delay-100">
+              Vistoria veicular com <span class="highlight">laudo certificado.</span><br>
+              Escolha a unidade mais perto de você.
+            </h1>
+
+            <p class="hero-description animate-fade-up delay-200">
+              17 anos protegendo quem compra e vende carros em São Paulo. Atendimento rápido, laudo preciso e segurança na hora de fechar negócio.
+            </p>
+
+            <div class="hero-actions animate-fade-up delay-300">
+              <a href="https://wa.me/5511972731366?text=Olá!%20Quero%20agendar%20uma%20vistoria." class="btn btn-primary btn-lg" id="hero-cta-whatsapp" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar pelo WhatsApp
+              </a>
+              <a href="unidades.html" class="btn btn-ghost btn-lg" id="hero-cta-units">
+                Ver unidades próximas →
+              </a>
+            </div>
+
+            <div class="hero-trust animate-fade-up delay-400">
+              <div class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                Laudo na hora
+              </div>
+              <div class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                Credenciado SENATRAN
+              </div>
+              <div class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+                8 unidades em SP
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Visual -->
+          <div class="hero-visual animate-scale delay-200">
+            <div class="hero-card-main">
+              <div class="hero-card-header">
+                <span class="hero-card-title">Unidades disponíveis</span>
+                <span class="hero-card-badge">Abertas agora</span>
+              </div>
+              <div class="hero-unit-list">
+                <div class="hero-unit-item">
+                  <span class="hero-unit-name"><span class="hero-unit-dot"></span>Moema</span>
+                  <a href="https://wa.me/5511972731366?text=Quero%20agendar%20na%20unidade%20Moema" class="hero-unit-link" target="_blank" rel="noopener">Agendar →</a>
+                </div>
+                <div class="hero-unit-item">
+                  <span class="hero-unit-name"><span class="hero-unit-dot"></span>São Miguel Paulista</span>
+                  <a href="https://wa.me/5511972731366?text=Quero%20agendar%20na%20unidade%20São%20Miguel" class="hero-unit-link" target="_blank" rel="noopener">Agendar →</a>
+                </div>
+                <div class="hero-unit-item">
+                  <span class="hero-unit-name"><span class="hero-unit-dot"></span>Mooca</span>
+                  <a href="https://wa.me/5511972731366?text=Quero%20agendar%20na%20unidade%20Mooca" class="hero-unit-link" target="_blank" rel="noopener">Agendar →</a>
+                </div>
+                <div class="hero-unit-item">
+                  <span class="hero-unit-name"><span class="hero-unit-dot"></span>Indianópolis</span>
+                  <a href="https://wa.me/5511972731366?text=Quero%20agendar%20na%20unidade%20Indianópolis" class="hero-unit-link" target="_blank" rel="noopener">Agendar →</a>
+                </div>
+                <div class="hero-unit-item">
+                  <span class="hero-unit-name"><span class="hero-unit-dot"></span>Barueri</span>
+                  <a href="https://wa.me/5511972731366?text=Quero%20agendar%20na%20unidade%20Barueri" class="hero-unit-link" target="_blank" rel="noopener">Agendar →</a>
+                </div>
+                <div class="hero-unit-item">
+                  <span class="hero-unit-name"><span class="hero-unit-dot"></span>Itu</span>
+                  <a href="https://wa.me/5511972731366?text=Quero%20agendar%20na%20unidade%20Itu" class="hero-unit-link" target="_blank" rel="noopener">Agendar →</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-stats-row">
+              <div class="hero-stat-card">
+                <div class="hero-stat-value">17</div>
+                <div class="hero-stat-label">anos de experiência</div>
+              </div>
+              <div class="hero-stat-card">
+                <div class="hero-stat-value">8</div>
+                <div class="hero-stat-label">unidades em SP</div>
+              </div>
+              <div class="hero-stat-card">
+                <div class="hero-stat-value">+15k</div>
+                <div class="hero-stat-label">vistorias realizadas</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ STATS BAR ══════════════════════════════════════════ -->
+  <div class="stats-bar" aria-label="Números da Astro Vistorias">
+    <div class="container">
+      <div class="stats-bar-inner">
+        <div class="stats-bar-item">
+          <div class="stats-bar-item-num">17</div>
+          <div class="stats-bar-item-label">anos de experiência no mercado</div>
+        </div>
+        <div class="stats-bar-divider" aria-hidden="true"></div>
+        <div class="stats-bar-item">
+          <div class="stats-bar-item-num">8</div>
+          <div class="stats-bar-item-label">unidades ativas em São Paulo</div>
+        </div>
+        <div class="stats-bar-divider" aria-hidden="true"></div>
+        <div class="stats-bar-item">
+          <div class="stats-bar-item-num">+15k</div>
+          <div class="stats-bar-item-label">veículos vistoriados</div>
+        </div>
+        <div class="stats-bar-divider" aria-hidden="true"></div>
+        <div class="stats-bar-item">
+          <div class="stats-bar-item-num">4.9</div>
+          <div class="stats-bar-item-label">avaliação média no Google</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ COMO FUNCIONA ══════════════════════════════════════ -->
+  <section class="section" id="como-funciona" aria-labelledby="como-funciona-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Processo simples</span>
+        <h2 class="h2" id="como-funciona-title">Agendar sua vistoria é fácil</h2>
+        <p class="lead">Em menos de 5 minutos você escolhe a unidade, marca o horário e pronto.</p>
+      </div>
+
+      <div class="steps-grid">
+
+        <div class="step-card">
+          <div class="step-number-wrap">
+            <div class="step-number" aria-hidden="true">1</div>
+          </div>
+          <h3>Escolha a unidade</h3>
+          <p>Selecione a unidade Astro mais próxima de você entre as 8 disponíveis em São Paulo e Grande SP.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number-wrap">
+            <div class="step-number" aria-hidden="true">2</div>
+          </div>
+          <h3>Agende pelo WhatsApp</h3>
+          <p>Fale com a unidade escolhida pelo WhatsApp e confirme seu horário rapidamente — sem burocracia.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number-wrap">
+            <div class="step-number" aria-hidden="true">3</div>
+          </div>
+          <h3>Receba o laudo na hora</h3>
+          <p>Nossos técnicos realizam a vistoria completa e você recebe o laudo certificado ainda no dia.</p>
+        </div>
+
+      </div>
+
+      <div style="text-align:center; margin-top: var(--space-10);">
+        <a href="unidades.html" class="btn btn-primary btn-lg" id="steps-cta">
+          Escolher minha unidade
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ UNIDADES ═══════════════════════════════════════════ -->
+  <section class="section units-section" id="unidades" aria-labelledby="unidades-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Nossas unidades</span>
+        <h2 class="h2" id="unidades-title">8 unidades em São Paulo</h2>
+        <p class="lead">Encontre a unidade mais conveniente para você. Todas com WhatsApp direto para agendamento rápido.</p>
+      </div>
+
+      <div class="units-grid">
+
+        <!-- Moema -->
+        <article class="unit-card" id="unit-moema">
+          <div class="unit-card-header">
+            <span class="unit-name">Moema</span>
+            <span class="unit-status"><span class="unit-status-dot" aria-hidden="true"></span>Aberta</span>
+          </div>
+          <div class="unit-card-body">
+            <div class="unit-info">
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Zona Sul — São Paulo
+              </div>
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Seg–Sex 8h–18h | Sáb 8h–13h
+              </div>
+            </div>
+            <div class="unit-actions">
+              <a href="https://wa.me/5511972731366?text=Quero%20agendar%20uma%20vistoria%20na%20unidade%20Moema" class="unit-btn-whatsapp" id="unit-moema-whatsapp" target="_blank" rel="noopener" aria-label="Agendar vistoria na unidade Moema pelo WhatsApp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar
+              </a>
+              <a href="https://www.google.com/maps/search/Astro+Vistorias+Moema+São+Paulo" class="unit-btn-map" target="_blank" rel="noopener" aria-label="Ver localização da unidade Moema no mapa">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mapa
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- São Miguel -->
+        <article class="unit-card" id="unit-sao-miguel">
+          <div class="unit-card-header">
+            <span class="unit-name">São Miguel Paulista</span>
+            <span class="unit-status"><span class="unit-status-dot" aria-hidden="true"></span>Aberta</span>
+          </div>
+          <div class="unit-card-body">
+            <div class="unit-info">
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Zona Leste — São Paulo
+              </div>
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Seg–Sex 8h–18h | Sáb 8h–13h
+              </div>
+            </div>
+            <div class="unit-actions">
+              <a href="https://wa.me/5511972731366?text=Quero%20agendar%20uma%20vistoria%20na%20unidade%20São%20Miguel" class="unit-btn-whatsapp" id="unit-saomiguel-whatsapp" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar
+              </a>
+              <a href="https://www.google.com/maps/search/Astro+Vistorias+São+Miguel+São+Paulo" class="unit-btn-map" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mapa
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mooca -->
+        <article class="unit-card" id="unit-mooca">
+          <div class="unit-card-header">
+            <span class="unit-name">Mooca</span>
+            <span class="unit-status"><span class="unit-status-dot" aria-hidden="true"></span>Aberta</span>
+          </div>
+          <div class="unit-card-body">
+            <div class="unit-info">
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Zona Leste — São Paulo
+              </div>
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Seg–Sex 8h–18h | Sáb 8h–13h
+              </div>
+            </div>
+            <div class="unit-actions">
+              <a href="https://wa.me/5511972731366?text=Quero%20agendar%20uma%20vistoria%20na%20unidade%20Mooca" class="unit-btn-whatsapp" id="unit-mooca-whatsapp" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar
+              </a>
+              <a href="https://www.google.com/maps/search/Astro+Vistorias+Mooca+São+Paulo" class="unit-btn-map" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mapa
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Indianópolis -->
+        <article class="unit-card" id="unit-indianopolis">
+          <div class="unit-card-header">
+            <span class="unit-name">Indianópolis</span>
+            <span class="unit-status"><span class="unit-status-dot" aria-hidden="true"></span>Aberta</span>
+          </div>
+          <div class="unit-card-body">
+            <div class="unit-info">
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Zona Sul — São Paulo
+              </div>
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Seg–Sex 8h–18h | Sáb 8h–13h
+              </div>
+            </div>
+            <div class="unit-actions">
+              <a href="https://wa.me/5511972731366?text=Quero%20agendar%20uma%20vistoria%20na%20unidade%20Indianópolis" class="unit-btn-whatsapp" id="unit-indianopolis-whatsapp" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar
+              </a>
+              <a href="https://www.google.com/maps/search/Astro+Vistorias+Indianópolis+São+Paulo" class="unit-btn-map" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mapa
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Barueri -->
+        <article class="unit-card" id="unit-barueri">
+          <div class="unit-card-header">
+            <span class="unit-name">Barueri</span>
+            <span class="unit-status"><span class="unit-status-dot" aria-hidden="true"></span>Aberta</span>
+          </div>
+          <div class="unit-card-body">
+            <div class="unit-info">
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Grande SP — Oeste
+              </div>
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Seg–Sex 8h–18h | Sáb 8h–13h
+              </div>
+            </div>
+            <div class="unit-actions">
+              <a href="https://wa.me/5511972731366?text=Quero%20agendar%20uma%20vistoria%20na%20unidade%20Barueri" class="unit-btn-whatsapp" id="unit-barueri-whatsapp" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar
+              </a>
+              <a href="https://www.google.com/maps/search/Astro+Vistorias+Barueri" class="unit-btn-map" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mapa
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Itu -->
+        <article class="unit-card" id="unit-itu">
+          <div class="unit-card-header">
+            <span class="unit-name">Itu</span>
+            <span class="unit-status"><span class="unit-status-dot" aria-hidden="true"></span>Aberta</span>
+          </div>
+          <div class="unit-card-body">
+            <div class="unit-info">
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Interior de São Paulo
+              </div>
+              <div class="unit-info-row">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                Seg–Sex 8h–18h | Sáb 8h–13h
+              </div>
+            </div>
+            <div class="unit-actions">
+              <a href="https://wa.me/5511972731366?text=Quero%20agendar%20uma%20vistoria%20na%20unidade%20Itu" class="unit-btn-whatsapp" id="unit-itu-whatsapp" target="_blank" rel="noopener">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                Agendar
+              </a>
+              <a href="https://www.google.com/maps/search/Astro+Vistorias+Itu" class="unit-btn-map" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Mapa
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="text-align:center; margin-top: var(--space-10);">
+        <a href="unidades.html" class="btn btn-secondary btn-lg" id="units-see-all">
+          Ver todas as unidades com mapa →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ SERVIÇOS ══════════════════════════════════════════ -->
+  <section class="section" id="servicos" aria-labelledby="servicos-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">O que fazemos</span>
+        <h2 class="h2" id="servicos-title">Serviços de vistoria veicular</h2>
+        <p class="lead">Soluções completas para quem compra, vende ou transfere veículos com segurança e transparência.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <article class="service-card" id="service-transferencia">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3>Vistoria de Transferência – ECV</h3>
+          <p>Obrigatória para transferência de propriedade de veículos. Laudo emitido na hora com validade reconhecida pelo DETRAN-SP.</p>
+          <a href="vistoria-transferencia.html" class="service-card-link" id="service-transferencia-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card" id="service-cautelar">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Vistoria Cautelar</h3>
+          <p>Análise completa do histórico e estado do veículo. Detecta batidas, reparos e irregularidades antes da compra ou venda.</p>
+          <a href="#" class="service-card-link" id="service-cautelar-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card" id="service-precompra">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Vistoria Pré-Compra</h3>
+          <p>Avaliação técnica antes de fechar a compra. Identifique problemas ocultos e negocie com segurança total.</p>
+          <a href="#" class="service-card-link" id="service-precompra-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card" id="service-pintura">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+          </div>
+          <h3>Cautelar com Análise de Pintura</h3>
+          <p>Medição eletrônica da espessura da pintura em todo o veículo. Detecta reparos ocultos de batida com precisão milimétrica.</p>
+          <a href="#" class="service-card-link" id="service-pintura-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+
+        <article class="service-card" id="service-leilao">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <h3>Pesquisa de Leilão e Sinistro</h3>
+          <p>Verificação de histórico de leilão, sinistros graves, alienação fiduciária e restrições. Compre sem surpresas.</p>
+          <a href="#" class="service-card-link" id="service-leilao-link">
+            Saiba mais
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DIFERENCIAIS ══════════════════════════════════════ -->
+  <section class="section diferencias-section" id="diferenciais" aria-labelledby="diferenciais-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="label" style="color: var(--orange-400);">Por que a Astro</span>
+        <h2 class="h2" style="color: var(--white);" id="diferenciais-title">Referência em vistorias há 17 anos</h2>
+        <p class="lead" style="color: rgba(255,255,255,0.6);">O que diferencia a Astro de qualquer outra empresa de vistoria em São Paulo.</p>
+      </div>
+
+      <div class="diferencias-grid">
+
+        <div class="diferencial-card">
+          <div class="diferencial-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <div class="diferencial-title">Credenciado pelo DETRAN-SP</div>
+            <div class="diferencial-desc">Somos uma Entidade Credenciada de Vistoria (ECV) habilitada pelo DETRAN-SP. Nossos laudos têm validade legal plena para transferência de veículos.</div>
+          </div>
+        </div>
+
+        <div class="diferencial-card">
+          <div class="diferencial-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="diferencial-title">Laudo na hora, sem espera</div>
+            <div class="diferencial-desc">Emitimos o laudo técnico durante o atendimento. Você sai da unidade com o documento em mãos — ou recebe digitalmente no mesmo dia.</div>
+          </div>
+        </div>
+
+        <div class="diferencial-card">
+          <div class="diferencial-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <div>
+            <div class="diferencial-title">Equipe técnica especializada</div>
+            <div class="diferencial-desc">Todos os técnicos são certificados e treinados constantemente. Mais de 17 anos de experiência acumulada na equipe Astro.</div>
+          </div>
+        </div>
+
+        <div class="diferencial-card">
+          <div class="diferencial-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="diferencial-title">8 unidades estratégicas em SP</div>
+            <div class="diferencial-desc">Estamos distribuídos por Zona Sul, Zona Leste, Grande SP e Interior para que você sempre encontre uma unidade próxima.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ DEPOIMENTOS ════════════════════════════════════════ -->
+  <section class="section" id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+      <div class="section-header">
+        <span class="label">Avaliações</span>
+        <h2 class="h2" id="depoimentos-title">O que nossos clientes dizem</h2>
+        <p class="lead">Nota 4.9 no Google. Mais de 15 mil vistorias realizadas com satisfação.</p>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <article class="testimonial-card" id="testimonial-1">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testimonial-text">"Atendimento impecável na unidade Moema. Laudo pronto na hora, explicaram tudo com clareza. Comprei o carro com total segurança. Com certeza vou voltar para a próxima."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">RS</div>
+            <div>
+              <div class="testimonial-name">Ricardo S.</div>
+              <div class="testimonial-source">Google · Unidade Moema</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" id="testimonial-2">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testimonial-text">"Passei pela vistoria de transferência na Mooca. Equipe muito profissional, local limpo e organizado. O processo foi rápido e sem complicação. Recomendo muito!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">AM</div>
+            <div>
+              <div class="testimonial-name">Ana M.</div>
+              <div class="testimonial-source">Google · Unidade Mooca</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonial-card" id="testimonial-3">
+          <div class="testimonial-stars" aria-label="5 estrelas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <p class="testimonial-text">"A análise de pintura que fizeram foi incrível — detectaram uma batida que o vendedor estava escondendo. Salvei um bom dinheiro. Valeu muito cada centavo da vistoria."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" aria-hidden="true">FL</div>
+            <div>
+              <div class="testimonial-name">Fernando L.</div>
+              <div class="testimonial-source">Google · Unidade Barueri</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA FINAL ══════════════════════════════════════════ -->
+  <section class="section cta-section" id="contato" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-inner">
+        <div class="badge badge-orange" style="margin-inline: auto; margin-bottom: var(--space-4);">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Agendamento rápido
+        </div>
+        <h2 class="cta-title" id="cta-title">Pronto para agendar sua vistoria?</h2>
+        <p class="cta-desc">Fale diretamente com a unidade mais próxima pelo WhatsApp e escolha o melhor horário para você.</p>
+
+        <div class="cta-actions">
+          <a href="https://wa.me/5511972731366?text=Olá!%20Quero%20agendar%20uma%20vistoria." class="btn btn-whatsapp btn-lg" id="cta-final-whatsapp" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Falar no WhatsApp agora
+          </a>
+          <a href="unidades.html" class="btn btn-ghost btn-lg" id="cta-final-units">
+            Ver unidades →
+          </a>
+        </div>
+
+        <p class="cta-note">Também pelo telefone: <strong style="color: rgba(255,255,255,0.75);">(11) 5533-7279</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <div class="footer-brand">
+          <img
+            src="ASTRO_Logo_Full_Color.jpg"
+            alt="Astro Vistorias Automotivas"
+            class="footer-logo-img"
+            width="160"
+            height="50"
+          />
+          <p class="lead">Referência em vistorias veiculares há 17 anos. Segurança e transparência para quem compra e vende carros em São Paulo.</p>
+          <div class="footer-social" aria-label="Redes sociais">
+            <a href="https://www.instagram.com/astrovistorias" target="_blank" rel="noopener" aria-label="Instagram da Astro Vistorias">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://m.facebook.com/astrovistorias/" target="_blank" rel="noopener" aria-label="Facebook da Astro Vistorias">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://br.linkedin.com/company/astro-vistorias" target="_blank" rel="noopener" aria-label="LinkedIn da Astro Vistorias">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Unidades</div>
+          <nav class="footer-links" aria-label="Links das unidades">
+            <a href="#unit-moema" class="footer-link">Moema</a>
+            <a href="#unit-sao-miguel" class="footer-link">São Miguel</a>
+            <a href="#unit-mooca" class="footer-link">Mooca</a>
+            <a href="#unit-indianopolis" class="footer-link">Indianópolis</a>
+            <a href="#unit-barueri" class="footer-link">Barueri</a>
+            <a href="#unit-itu" class="footer-link">Itu</a>
+            <a href="unidades.html" class="footer-link" style="color: var(--orange-400); margin-top: var(--space-1);">Ver todas →</a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Serviços</div>
+          <nav class="footer-links" aria-label="Links dos serviços">
+            <a href="vistoria-transferencia.html" class="footer-link">Vistoria de Transferência</a>
+            <a href="#" class="footer-link">Vistoria Cautelar</a>
+            <a href="#" class="footer-link">Análise de Pintura</a>
+            <a href="#" class="footer-link">Vistoria Pré-Compra</a>
+            <a href="#" class="footer-link">Pesquisa de Leilão</a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Contato</div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.03 9.11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .14h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.16 6.16l1.13-1.13a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (11) 5533-7279
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <a href="https://wa.me/5511972731366" class="footer-link" target="_blank" rel="noopener">(11) 97273-1366</a>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <a href="mailto:contato@astrovistorias.com.br" class="footer-link">contato@astrovistorias.com.br</a>
+          </div>
+          <div style="margin-top: var(--space-4);">
+            <a href="franquia.html" class="footer-link" style="color: var(--orange-400);">🤝 Quero ser franqueado →</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Astro Vistorias Automotivas. Todos os direitos reservados.</span>
+        <div style="display: flex; gap: var(--space-4);">
+          <a href="#" class="footer-link" style="color: rgba(255,255,255,0.35);">Política de Privacidade</a>
+          <a href="#" class="footer-link" style="color: rgba(255,255,255,0.35);">Termos de Uso</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══ WhatsApp Float ═════════════════════════════════════ -->
+  <a href="https://wa.me/5511972731366?text=Olá!%20Quero%20agendar%20uma%20vistoria." class="whatsapp-float" id="whatsapp-float" target="_blank" rel="noopener" aria-label="Agendar vistoria pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="float-text">Agendar agora</span>
+  </a>
+
+  <!-- ═══ SCRIPTS ════════════════════════════════════════════ -->
+  <script>
+    // Nav scroll behavior
+    const nav = document.getElementById('main-nav');
+    const onScroll = () => {
+      if (window.scrollY > 60) {
+        nav.classList.remove('nav-transparent');
+        nav.classList.add('nav-scrolled');
+      } else {
+        nav.classList.add('nav-transparent');
+        nav.classList.remove('nav-scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll(); // run on load
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    let mobileOpen = false;
+    mobileToggle?.addEventListener('click', () => {
+      mobileOpen = !mobileOpen;
+      mobileToggle.setAttribute('aria-expanded', mobileOpen);
+      if (mobileOpen) {
+        navLinks.style.cssText = 'display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:var(--navy-900);padding:1.5rem;gap:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);z-index:999;';
+      } else {
+        navLinks.style.cssText = 'display:none;';
+      }
+    });
+
+    // Intersection observer for scroll-in animations
+    const animEls = document.querySelectorAll('.step-card, .unit-card, .service-card, .testimonial-card, .diferencial-card');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+
+    animEls.forEach((el) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(24px)';
+      el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
